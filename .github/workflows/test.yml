@@ -1,0 +1,19 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: check for personal data
+        run: sh tools/check-leaks.sh
+      - name: shellcheck
+        run: shellcheck roam.sh lib/*.sh tools/*.sh tests/*.sh tests/mocks/* .githooks/pre-commit config.example
+  openwrt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: tests (OpenWrt ash and jsonfilter)
+        run: docker run --rm -v "$PWD:/repo" -w /repo openwrt/rootfs:x86-64-25.12.6 /bin/ash tests/run.sh

@@ -1,0 +1,9 @@
+# Anything that may hold real network details
+/config
+*.local
+*.log
+*.raw
+.roam-private/
+id_*
+*.pem
+*.key

@@ -1,0 +1,35 @@
+# shellcheck shell=dash disable=SC2034
+# Copy this to /etc/roam/config on the router and edit it there.
+# Do not put real values in any file inside the repo.
+# The addresses below are placeholders.
+
+DRY_RUN=1            # this version refuses anything else
+
+# Second AP (Broadcom wl), reached over SSH with a key
+AP_HOST=192.0.2.2
+AP_PORT=22
+AP_USER=root
+AP_KEY=/etc/roam/id_dropbear
+
+# name  router_iface  ap_iface  ap_bssid  op_class  channel  trigger  target_min
+# op_class (20 MHz): 81 = channels 1-13, 115 = 36-48, 118 = 52-64, 121 = 100-144
+# trigger: a client that hears the router at or below this is a candidate (dBm)
+# target_min: the client must hear the second AP at least this well (dBm)
+# The numbers are a starting guess. Adjust them to your own dry run log.
+NETWORKS="
+5g  phy0-ap0  eth2  02:00:00:00:00:f1  115  36  -72  -70
+2g  phy1-ap0  eth1  02:00:00:00:00:f2  81   1   -67  -65
+"
+
+# Never measured, never steered (stationary devices, IoT)
+EXEMPT="
+02:00:00:00:00:aa
+"
+
+MARGIN=10            # target must be better by at least this many dB
+MAX_AGE=60           # ignore measurements older than this (s)
+MAX_KICKS=3          # per client, per hour
+COOLDOWN=300         # between two steers of the same client (s)
+INTERVAL=30          # between cycles (s)
+REPORT_WAIT=3        # wait for reports after the last request (s)
+MEASURE_BELOW=0      # only measure clients the router hears below this (0 = all)

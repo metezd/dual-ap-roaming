@@ -1,0 +1,9 @@
+{
+	"freq": 5180,
+	"clients": {
+		"02:00:00:00:00:01": { "auth": true, "assoc": true, "rrm": [ 115, 0, 0, 0, 0 ], "signature": "", "signal": -74 },
+		"02:00:00:00:00:02": { "auth": true, "assoc": true, "rrm": [ 115, 0, 0, 0, 0 ], "signature": "", "signal": -52 },
+		"02:00:00:00:00:03": { "auth": true, "assoc": true, "rrm": [ 0, 0, 0, 0, 0 ], "signature": "", "signal": -70 },
+		"02:00:00:00:00:aa": { "auth": true, "assoc": true, "rrm": [ 115, 0, 0, 0, 0 ], "signature": "", "signal": -80 }
+	}
+}
